@@ -1,26 +1,551 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "@xyflow/react/dist/style.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ════════════════════════════════════════════════════
+ *  Brand fonts (canonical Allo set, ported from allo-landings)
+ * ════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "ABC Normal";
+  src: url("/fonts/ABCNormal-Normal.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ABC Normal";
+  src: url("/fonts/ABCNormal-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ABC Normal";
+  src: url("/fonts/ABCNormal-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/Inter-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/Inter-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: ESRebondGrotesque;
+  src: url("/fonts/ESRebondGrotesque-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: ESRebondGrotesque;
+  src: url("/fonts/ESRebondGrotesque-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: ESRebondGrotesque;
+  src: url("/fonts/ESRebondGrotesque-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ════════════════════════════════════════════════════
+ *  Tokens (canonical brand)
+ * ════════════════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-green: #0b2120;
+  --color-green-dark: #001f1d;
+  --color-green-deep: #005c48;
+  --color-yellow: #ffe016;
+  --color-yellow-light: #ffeb66;
+  --color-cream: #fcfbe7;
+  --color-grey: #f6f5f2;
+  --color-grey-dark: #d1cebd;
+  --color-extra-highlight: #008a60;
+  --color-extra-highlight-medium: #cce8df;
+  --color-extra-highlight-light: #edf7f4;
+
+  --color-tag-emerald: #008a60;
+  --color-tag-emerald-bg: #e7faf2;
+  --color-tag-violet: #9d59e3;
+  --color-tag-violet-bg: #f5eefc;
+  --color-tag-amber: #ff8d28;
+  --color-tag-amber-bg: #fff3e6;
+  --color-tag-sky: #4576ed;
+  --color-tag-sky-bg: #ecf2fd;
+  --color-tag-blue: #24b3f5;
+  --color-tag-blue-bg: #e6f5fe;
+  --color-tag-rose: #eb00eb;
+  --color-tag-rose-bg: #fce7fc;
+
+  --color-border-brand: rgba(11, 33, 32, 0.13);
+  --color-border-brand-strong: rgba(11, 33, 32, 0.22);
+
+  --color-green-gradient: linear-gradient(255deg, #005c48 10%, #001f1d 90%);
+  --color-yellow-gradient: linear-gradient(135deg, #ffe016 0%, #ffeb66 100%);
+  --color-yellow-gradient-hover: linear-gradient(135deg, #ffe547 0%, #fff080 100%);
+
+  --shadow-xxsmall: 0 1px 2px rgba(11, 33, 32, 0.05);
+  --shadow-xsmall: 0 1px 3px rgba(11, 33, 32, 0.07), 0 1px 2px rgba(11, 33, 32, 0.04);
+  --shadow-small: 0 4px 8px -2px rgba(11, 33, 32, 0.08), 0 2px 4px -2px rgba(11, 33, 32, 0.04);
+  --shadow-medium: 0 12px 16px -4px rgba(11, 33, 32, 0.07), 0 4px 6px -2px rgba(11, 33, 32, 0.03);
+  --shadow-large: 0 20px 24px -4px rgba(11, 33, 32, 0.07), 0 8px 8px -4px rgba(11, 33, 32, 0.03);
+  --shadow-xlarge: 0 24px 48px -12px rgba(11, 33, 32, 0.16);
+  --shadow-yellow: 0 14px 32px -10px rgba(231, 216, 59, 0.65);
+
+  /* shadcn-compatible aliases (so existing primitives keep working) */
+  --background: var(--color-grey);
+  --foreground: var(--color-green);
+  --card: #ffffff;
+  --card-foreground: var(--color-green);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-green);
+  --primary: var(--color-green);
+  --primary-foreground: #ffffff;
+  --secondary: #ecebe3;
+  --secondary-foreground: var(--color-green);
+  --muted: #ecebe3;
+  --muted-foreground: rgba(11, 33, 32, 0.55);
+  --accent: var(--color-extra-highlight-light);
+  --accent-foreground: var(--color-green);
+  --destructive: #ed3821;
+  --destructive-foreground: #ffffff;
+  --border: var(--color-border-brand);
+  --input: var(--color-border-brand);
+  --ring: var(--color-extra-highlight);
+  --radius: 0.625rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-allo-green: var(--color-green);
+  --color-allo-green-deep: var(--color-green-deep);
+  --color-allo-green-dark: var(--color-green-dark);
+  --color-allo-yellow: var(--color-yellow);
+  --color-allo-yellow-light: var(--color-yellow-light);
+  --color-allo-cream: var(--color-cream);
+  --color-allo-grey: var(--color-grey);
+  --color-allo-highlight: var(--color-extra-highlight);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "ABC Normal", "Inter", system-ui, sans-serif;
+  --font-body: "ABC Normal", "Inter", system-ui, sans-serif;
+  --font-grotesque: "ESRebondGrotesque", "ABC Normal", system-ui, sans-serif;
+  --font-display: "ESRebondGrotesque", "ABC Normal", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ════════════════════════════════════════════════════
+ *  Base
+ * ════════════════════════════════════════════════════ */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 224, 22, 0.04) 0, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(0, 138, 96, 0.04) 0, transparent 40%),
+    #f6f5f2;
+  color: var(--color-green);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Tabular numerals for any count-style cells */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-green);
+}
+
+/* ════════════════════════════════════════════════════
+ *  Allo signature classes (ported from landings.css)
+ * ════════════════════════════════════════════════════ */
+.heading-style-h1_v2 {
+  font-family: var(--font-grotesque);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 1.7493rem + 3.0564vw, 4.5rem);
+}
+.heading-style-h2_v2 {
+  font-family: var(--font-grotesque);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
+}
+.heading-style-h3 {
+  font-family: var(--font-grotesque);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-size: 1.625rem;
+}
+.heading-style-h4 {
+  font-family: var(--font-grotesque);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-size: 1.25rem;
+}
+.heading-style-cap {
+  font-family: var(--font-grotesque);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(11, 33, 32, 0.5);
+}
+
+.text-size-medium { font-size: 1.125rem; line-height: 1.5; }
+.text-size-regular { font-size: 1rem; line-height: 1.5; }
+.text-size-small { font-size: 0.9375rem; line-height: 1.5; }
+
+@media (max-width: 767px) {
+  .heading-style-h1_v2 { font-size: 2.25rem; }
+  .heading-style-h2_v2 { font-size: 1.875rem; }
+}
+
+/* ─── Super-button (signature CTA, yellow gradient with diagonal shine) ─── */
+.super-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-yellow-gradient);
+  color: var(--color-green);
+  border: 1px solid rgba(255, 224, 22, 0.35);
+  border-radius: 100vw;
+  padding: 0.875rem 1.625rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--shadow-yellow);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 280ms ease, box-shadow 280ms ease;
+}
+.super-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 700ms ease;
+  pointer-events: none;
+}
+.super-button:hover {
+  transform: translateY(-2px);
+  background: var(--color-yellow-gradient-hover);
+  box-shadow: 0 18px 36px -10px rgba(231, 216, 59, 0.75);
+}
+.super-button:hover::before { left: 150%; }
+.super-button:active { transform: translateY(1px) scale(0.99); }
+.super-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ─── Allo standard buttons ─── */
+.allo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 1.25rem;
+  border-radius: 100vw;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: all 240ms ease;
+  text-decoration: none;
+}
+.allo-button.is-primary {
+  background: var(--color-green);
+  color: #fff;
+  border-color: var(--color-green);
+}
+.allo-button.is-primary:hover {
+  background: #fff;
+  color: var(--color-green);
+}
+.allo-button.is-border {
+  background: transparent;
+  color: var(--color-green);
+  border-color: var(--color-border-brand-strong);
+}
+.allo-button.is-border:hover {
+  background: var(--color-green);
+  color: #fff;
+  border-color: var(--color-green);
+}
+.allo-button.is-ghost {
+  background: transparent;
+  color: rgba(11, 33, 32, 0.65);
+  border-color: transparent;
+}
+.allo-button.is-ghost:hover {
+  background: rgba(11, 33, 32, 0.05);
+  color: var(--color-green);
+}
+.allo-button.is-small { height: 32px; padding: 0 0.875rem; font-size: 0.8125rem; }
+
+/* ─── Surfaces ─── */
+.surface-green {
+  background: var(--color-green-gradient);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.surface-green::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  pointer-events: none;
+}
+
+.surface-card {
+  background: #fff;
+  border: 1px solid var(--color-border-brand);
+  border-radius: 14px;
+  box-shadow: var(--shadow-xsmall);
+}
+
+/* ─── Branch label pill (used on edges and connectors) ─── */
+.branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffff;
+  border: 1px solid var(--color-border-brand);
+  color: rgba(11, 33, 32, 0.6);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 100vw;
+  white-space: nowrap;
+  box-shadow: var(--shadow-xxsmall);
+  position: relative;
+  z-index: 5;
+}
+
+/* React Flow renders edge labels in a <foreignObject>; ensure pills sit above
+   the node bodies they sometimes pass behind. */
+.react-flow__edge-labels { z-index: 5; }
+
+/* ─── Step card (legacy stack view + node body) ─── */
+.step-card {
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.step-card:hover {
+  border-color: rgba(0, 138, 96, 0.25);
+  box-shadow: var(--shadow-medium);
+}
+
+.inserter {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.inserter-zone:hover .inserter,
+.inserter-zone:focus-within .inserter {
+  opacity: 1;
+}
+
+/* ─── fade-up reveal (toggled by IntersectionObserver in <Reveal/>) ─── */
+.fade-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .super-button { transition: none; }
+  .super-button::before { display: none; }
+}
+
+@keyframes chat-bounce {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* ════════════════════════════════════════════════════
+ *  React Flow brand overrides
+ * ════════════════════════════════════════════════════ */
+.react-flow__attribution { display: none !important; }
+
+.react-flow__renderer {
+  font-family: var(--font-body);
+}
+
+.react-flow__node {
+  font-family: var(--font-body);
+}
+
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid var(--color-extra-highlight);
+  opacity: 0.55;
+  transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  cursor: crosshair;
+}
+.react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+.react-flow__node.selected .react-flow__handle {
+  opacity: 1;
+  box-shadow: 0 0 0 4px rgba(0, 138, 96, 0.16);
+}
+.react-flow__handle:hover {
+  opacity: 1;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px rgba(0, 138, 96, 0.22);
+}
+.react-flow__handle-connecting {
+  background: var(--color-extra-highlight) !important;
+  box-shadow: 0 0 0 8px rgba(0, 138, 96, 0.25);
+}
+.react-flow__handle.connectionindicator { opacity: 1; }
+
+/* Connection wire being drawn */
+.react-flow__connection-path {
+  stroke: var(--color-extra-highlight) !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6 6;
+  animation: edgeDash 600ms linear infinite;
+}
+
+/* Drag-handle hover affordance */
+.node-drag-handle {
+  cursor: grab;
+}
+.node-drag-handle:active {
+  cursor: grabbing;
+}
+.react-flow__node.dragging { z-index: 50; }
+.react-flow__node.selected > div {
+  outline: 2px solid var(--color-extra-highlight);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(11, 33, 32, 0.32);
+  stroke-width: 1.5px;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--color-extra-highlight);
+  stroke-width: 2px;
+}
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 6 6;
+  animation: edgeDash 600ms linear forwards;
+}
+@keyframes edgeDash {
+  to { stroke-dashoffset: -120; }
+}
+
+/* Make minimap pop a bit more */
+.react-flow__minimap-mask {
+  fill: rgba(246, 245, 242, 0.55);
+}
+.react-flow__minimap-node {
+  rx: 3;
+}
+
+.react-flow__controls {
+  box-shadow: var(--shadow-medium);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-brand);
+}
+.react-flow__controls-button {
+  background: #fff;
+  border-bottom: 1px solid var(--color-border-brand);
+  color: var(--color-green);
+}
+.react-flow__controls-button:hover { background: var(--color-extra-highlight-light); }
+
+.react-flow__minimap {
+  border-radius: 12px;
+  border: 1px solid var(--color-border-brand);
+  box-shadow: var(--shadow-small);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
 }
